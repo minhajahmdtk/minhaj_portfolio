@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Match the existing layout's responsive widths. */
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 87.5rem;
+
+  --text-heading: clamp(1.5rem, 1.375rem + 1.5vw, 2.5rem);
+  --text-heading--line-height: 1.2;
+  --shadow-profile: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+  --shadow-card-hover: 0 20px 40px rgb(0 0 0 / 25%);
+  --shadow-contact-hover: 0 10px 25px rgb(0 0 0 / 25%);
+
+  --animate-enter: enter 1s ease both;
+  --animate-image-reveal: image-reveal 1s both;
+  --animate-drop-in: drop-in 1s linear both;
+  --animate-drop-heading: drop-heading 1s ease both;
+  --animate-orbit-reveal: orbit-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-left: slide-left 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-right: slide-right 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes image-reveal {
+    from {
+      filter: saturate(0) contrast(4) brightness(0.1) blur(5px);
+      opacity: 0;
+      transform: translateY(4rem) scale(0.95);
+    }
+    to { filter: none; opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-150px) rotate(-15deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+
+  @keyframes drop-heading {
+    from { opacity: 0; transform: translateY(-60px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes orbit-reveal {
+    from { opacity: 0; transform: perspective(800px) rotateY(40deg) translateX(-60px) scale(0.9); }
+    to { opacity: 1; transform: perspective(800px) rotateY(0) translateX(0) scale(1); }
+  }
+
+  @keyframes slide-left {
+    from { opacity: 0; transform: translateX(-80px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slide-right {
+    from { opacity: 0; transform: translateX(80px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* Content stays visible when scroll timelines are unavailable. */
+@custom-variant scroll-timeline {
+  @supports (animation-timeline: view()) {
+    @slot;
+  }
+}

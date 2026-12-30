@@ -1,0 +1,20 @@
+export const profile = {
+  name: "Minhaj Ahammed TK",
+  designation: "Software Engineer | Full-Stack Developer",
+  location: "Kozhikode, Kerala, India",
+  email: "minhajahammedtk@gmail.com",
+  phone: "+91 9645492417",
+  phoneHref: "tel:+919645492417",
+  whatsapp: "https://wa.me/919645492417",
+  github: "https://github.com/minhajahmdtk",
+  linkedin: "https://linkedin.com/in/minhajahmd",
+  portfolio: "https://minhajahmdtkportfolio.vercel.app",
+  introduction: "Computer Science and Engineering graduate building full-stack applications with MERN and Python/Django, from RESTful APIs and secure authentication to responsive, database-driven interfaces.",
+  availability: "Available for software engineering opportunities",
+  about: [
+    "I'm Minhaj Ahammed TK, a Computer Science and Engineering graduate with hands-on experience in full-stack software development, specializing in MERN and Python/Django.",
+    "My experience includes developing RESTful APIs, designing databases, implementing secure authentication and building responsive web applications. During my internship at ICT Academy of Kerala, I led a five-member Agile team in developing a data integration and reporting application.",
+    "Beyond web development, I have worked on computer vision and deep learning applications, including a real-time traffic sign recognition system.",
+    "I enjoy solving technical problems, writing maintainable code and continuously expanding my engineering knowledge. I'm currently seeking software engineering opportunities where I can contribute to meaningful products and grow as a developer.",
+  ],
+};
