@@ -43,28 +43,9 @@ export const skills = {
   testing: skill("Unit and Integration Testing"),
 };
 
-// Preserve the original desktop icon arrangement and mobile grid.
-export const skillPositions = [
-  ["html", "lg:top-[8%] lg:left-[6%]"],
-  ["css", "lg:top-[28%] lg:left-[19%]"],
-  ["javascript", "lg:top-[45%] lg:left-[4%]"],
-  ["python", "lg:top-[12%] lg:left-[38%]"],
-  ["c", "lg:top-[32%] lg:left-[54%]"],
-  ["java", "lg:top-[60%] lg:left-[41%]"],
-  ["django", "lg:top-[10%] lg:right-[30%]"],
-  ["postman", "lg:top-[10%] lg:right-[10%]"],
-  ["bootstrap", "lg:top-[70%] lg:left-[25%]"],
-  ["mysql", "lg:top-[60%] lg:right-[30%]"],
-  ["sqlite", "lg:top-[72%] lg:right-[7%]"],
-  ["git", "lg:top-[85%] lg:right-[15%]"],
-  ["github", "lg:top-[42%] lg:right-[14%]"],
-  ["php", "lg:top-[85%] lg:left-[52%]"],
-  ["tailwind", "lg:top-[90%] lg:left-[7%]"],
-  ["node", "lg:top-[57%] lg:left-[16%]"],
-  ["mongodb", "lg:top-[45%] lg:left-[42%]"],
-  ["react", "lg:top-[74%] lg:left-[60%]"],
-  ["express", "lg:top-[27%] lg:right-[20%]"],
-];
+export const technologySkills = Object.entries(skills)
+  .filter(([, { icon }]) => icon)
+  .map(([id, skill]) => ({ id, ...skill, image: `/assets/technologies/${id}.svg` }));
 
 export const skillCategories = [
   { title: "Programming Languages", context: "Development & coursework", items: ["javascript", "python", "sql", "java", "c", "php"] },
