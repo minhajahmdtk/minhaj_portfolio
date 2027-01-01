@@ -12,11 +12,11 @@ export default function Projects() {
         <div className="grid items-start justify-center gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <div key={project.id} className={`min-w-0 ${cardReveal}`}>
-              <article className="group h-full overflow-hidden rounded-[15px] bg-white/12 text-black transition duration-300 hover:bg-black hover:text-[#e1dede] hover:shadow-card-hover motion-safe:hover:-translate-y-2.5 motion-safe:hover:scale-[1.03]">
+              <article className="group h-full overflow-hidden rounded-[15px] border border-white/15 bg-[#11151a]/80 text-white/90 backdrop-blur-sm transition duration-300 hover:bg-black/90 hover:text-white hover:shadow-card-hover motion-safe:hover:-translate-y-2.5 motion-safe:hover:scale-[1.03]">
                 {project.image ? (
                   <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="600" height="400" className="h-[200px] w-full object-cover transition-transform duration-[400ms] motion-safe:group-hover:scale-105" />
                 ) : (
-                  <div className="flex h-[200px] flex-col items-center justify-center gap-3 border-b border-black/18 bg-white/12 px-5" aria-label="Incidex screenshot not yet available">
+                  <div className="flex h-[200px] flex-col items-center justify-center gap-3 border-b border-white/15 bg-white/5 px-5" aria-label="Incidex screenshot not yet available">
                     <span className="text-2xl font-bold tracking-[0.5px]">{project.name}</span>
                     <span className="text-sm">{project.subtitle}</span>
                   </div>
